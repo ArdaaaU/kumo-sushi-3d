@@ -17,7 +17,7 @@ export function LayerBuilder() {
     addLine({
       sku: 'TOWER-DRAGON-CUSTOM',
       label: `Dragon Kule (${activeStep + 1} Katman)`,
-      subtitle: 'Katman Katman Ä°mza Rulo',
+      subtitle: 'Katman Katman İmza Rulo',
       weightGrams: currentGrams,
       unitPrice: 640,
       category: 'tower',
@@ -40,14 +40,14 @@ export function LayerBuilder() {
 
       <div className="section-container layer-grid">
         <div className="layer-copy">
-          <span className="room-eyebrow">02 Â· KATMAN MÄ°MARÄ°SÄ° Â· å±¤</span>
+          <span className="room-eyebrow">02 · KATMAN MİMARİSİ · 層</span>
           <h2>
-            BÄ°R DRAGON RULONUN
+            BİR DRAGON RULONUN
             <br />
             {STACK_LAYERS.length} KATMANI
           </h2>
           <p className="room-lead">
-            Her katmanÄ± tek tek indir, toplam gramajÄ± canlÄ± takip et ve ÅŸefin malzeme notunu oku.
+            Her katmanı tek tek indir, toplam gramajı canlı takip et ve şefin malzeme notunu oku.
           </p>
 
           <div className="layer-active-card">
@@ -71,7 +71,7 @@ export function LayerBuilder() {
               className="stepper-btn"
               onClick={() => setActiveStep((s) => Math.max(0, s - 1))}
               disabled={activeStep === 0}
-              aria-label="Katman Ã§Ä±kar"
+              aria-label="Katman çıkar"
             >
               <Minus size={18} />
             </button>
@@ -82,7 +82,7 @@ export function LayerBuilder() {
               value={activeStep}
               onChange={(e) => setActiveStep(Number(e.target.value))}
               className="layer-slider"
-              aria-label="Katman sayÄ±sÄ±"
+              aria-label="Katman sayısı"
             />
             <button
               type="button"
@@ -114,14 +114,14 @@ export function LayerBuilder() {
           <button type="button" className="primary-cta dark-cta" onClick={handleAddTower}>
             <Plus size={18} />
             <span>Bu Kuleyi Ekle ({currentGrams}g / {TOTAL_STACK_GRAMS}g)</span>
-            <span className="mono cta-price">â‚º640</span>
+            <span className="mono cta-price">₺640</span>
           </button>
         </div>
 
         <div className="layer-canvas-col">
           <LazyCanvas
             fallbackImage="./images/dish-dragon-maki.png"
-            fallbackAlt="Dragon Maki katmanlarÄ±"
+            fallbackAlt="Dragon Maki katmanları"
             cameraPosition={[3.2, 2.5, 5.2]}
             fov={38}
             shadowColor="#5c3c09"

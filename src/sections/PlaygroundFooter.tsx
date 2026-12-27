@@ -21,19 +21,19 @@ export function PlaygroundFooter() {
 
       <div className="footer-bar">
         <div className="footer-brand">
-          <span className="rail-seal">é›²</span>
+          <span className="rail-seal">雲</span>
           <div>
-            <strong>KUMO SUSHI ATÃ–LYE</strong>
-            <small>Moda Â· KadÄ±kÃ¶y Â· Ä°stanbul</small>
+            <strong>KUMO SUSHI ATÖLYE</strong>
+            <small>Moda · Kadıköy · İstanbul</small>
           </div>
         </div>
 
         <div className="footer-info">
           <span>
-            <MapPin size={14} /> CaferaÄŸa Mah. Moda Cad. No: 42
+            <MapPin size={14} /> Caferağa Mah. Moda Cad. No: 42
           </span>
           <span>
-            <Clock size={14} /> Her gÃ¼n 12:00 â€“ 23:30
+            <Clock size={14} /> Her gün 12:00 – 23:30
           </span>
           <span>
             <Instagram size={14} /> @kumosushi.ist
@@ -41,7 +41,7 @@ export function PlaygroundFooter() {
         </div>
 
         <p className="footer-disclaimer">
-          Demo amaÃ§lÄ± 3D menÃ¼ konseptidir â€” gerÃ§ek sipariÅŸ veya Ã¶deme alÄ±nmaz.
+          Demo amaçlı 3D menü konseptidir — gerçek sipariş veya ödeme alınmaz.
         </p>
       </div>
     </footer>

@@ -78,7 +78,7 @@ export const useSushiStore = create<SushiStoreState>((set, get) => ({
   lastAddedTick: 0,
   webglSupported: true,
   customerName: 'Arda Kaya',
-  customerNote: 'Ekstra zencefil ve Ã§ubuk lÃ¼tfen.',
+  customerNote: 'Ekstra zencefil ve çubuk lütfen.',
 
   setPreloaderDone: (done) => set({ preloaderDone: done }),
   setActiveHeroIndex: (index) => {
@@ -141,7 +141,7 @@ export const useSushiStore = create<SushiStoreState>((set, get) => ({
     let discount: ComboDiscountInfo | null = null;
     if (resolved.length >= 3 || uniqueCats.size >= 2) {
       discount = {
-        label: 'Omakase Terazi Kombosu Ä°ndirimi',
+        label: 'Omakase Terazi Kombosu İndirimi',
         amount: resolved.length >= 4 ? 180 : 120
       };
     }
@@ -156,8 +156,8 @@ export const useSushiStore = create<SushiStoreState>((set, get) => ({
     const stats = state.getScaleStats();
     state.addLine({
       sku: `SCALE-MIX-${state.scaleItems.length}-${stats.totalGrams}`,
-      label: `Terazi SeÃ§kisi (${state.scaleItems.length} parÃ§a)`,
-      subtitle: stats.discount ? `${stats.discount.label} uygulandÄ±` : 'Ã–zel tartÄ±m seÃ§kisi',
+      label: `Terazi Seçkisi (${state.scaleItems.length} parça)`,
+      subtitle: stats.discount ? `${stats.discount.label} uygulandı` : 'Özel tartım seçkisi',
       weightGrams: stats.totalGrams,
       unitPrice: stats.total,
       category: 'combo',

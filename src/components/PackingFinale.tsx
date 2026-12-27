@@ -5,10 +5,10 @@ import { LazyCanvas } from '../three/LazyCanvas';
 import { BentoPacking3D } from '../three/SushiMeshes';
 
 const STAGE_COPY = {
-  boxing: 'Lake bento kutusuna Ã¶zenle yerleÅŸtiriliyor...',
-  bagging: 'Bento kapaÄŸÄ± kapatÄ±lÄ±yor...',
-  sealing: 'Kraft kuÅŸak ve kÄ±rmÄ±zÄ± hanko mÃ¼hrÃ¼ basÄ±lÄ±yor...',
-  done: 'SipariÅŸin hazÄ±r! Afiyet olsun.'
+  boxing: 'Lake bento kutusuna özenle yerleştiriliyor...',
+  bagging: 'Bento kapağı kapatılıyor...',
+  sealing: 'Kraft kuşak ve kırmızı hanko mührü basılıyor...',
+  done: 'Siparişin hazır! Afiyet olsun.'
 } as const;
 
 export function PackingFinale() {
@@ -41,7 +41,7 @@ export function PackingFinale() {
   };
 
   return (
-    <div className="finale-overlay" role="dialog" aria-modal="true" aria-label="SipariÅŸ Paketleme">
+    <div className="finale-overlay" role="dialog" aria-modal="true" aria-label="Sipariş Paketleme">
       <button
         type="button"
         className="finale-close"
@@ -57,7 +57,7 @@ export function PackingFinale() {
             <LazyCanvas
               alwaysMount
               fallbackImage="./images/scene-tokyo-table.png"
-              fallbackAlt="HazÄ±rlanan bento kutusu"
+              fallbackAlt="Hazırlanan bento kutusu"
               cameraPosition={[0.6, 2.9, 5.2]}
               fov={38}
               shadowColor="#0e0906"
@@ -67,7 +67,7 @@ export function PackingFinale() {
           ) : (
             <img
               src="./images/scene-tokyo-table.png"
-              alt="HazÄ±rlanan bento kutusu"
+              alt="Hazırlanan bento kutusu"
               className="lazy-canvas-fallback"
             />
           )}
@@ -75,7 +75,7 @@ export function PackingFinale() {
 
         <div className="finale-receipt-card">
           <div className="receipt-top">
-            <span className="rail-seal">é›²</span>
+            <span className="rail-seal">雲</span>
             <div>
               <strong className="mono">#{orderNumber}</strong>
               <small>{customerName || 'Misafir'}</small>
@@ -100,9 +100,9 @@ export function PackingFinale() {
                 <li key={item.sku} className={checked ? 'is-checked' : ''}>
                   <span className="check-box">{checked && <Check size={12} />}</span>
                   <span className="check-label">
-                    {item.qty}Ã— {item.label}
+                    {item.qty}× {item.label}
                   </span>
-                  <span className="mono">â‚º{item.unitPrice * item.qty}</span>
+                  <span className="mono">₺{item.unitPrice * item.qty}</span>
                 </li>
               );
             })}
@@ -110,20 +110,20 @@ export function PackingFinale() {
 
           <div className="finale-total-row">
             <span className="mono">{totalGrams}g</span>
-            <strong className="mono">â‚º{totalPrice}</strong>
+            <strong className="mono">₺{totalPrice}</strong>
           </div>
 
           <div className="finale-actions">
             <button type="button" className="primary-cta dark-cta" onClick={handleCloseNewOrder}>
               <RotateCcw size={16} />
-              <span>Yeni SipariÅŸ BaÅŸlat</span>
+              <span>Yeni Sipariş Başlat</span>
             </button>
             <button type="button" className="ghost-btn" onClick={resetPacking}>
-              MenÃ¼ye DÃ¶n
+              Menüye Dön
             </button>
           </div>
           <p className="drawer-demo-note">
-            SimÃ¼le edilmiÅŸ demo paketleme animasyonudur â€” hiÃ§bir Ã¼cret alÄ±nmaz.
+            Simüle edilmiş demo paketleme animasyonudur — hiçbir ücret alınmaz.
           </p>
         </div>
       </div>
