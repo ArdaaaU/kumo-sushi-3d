@@ -29,6 +29,16 @@ export function App() {
       <PlaygroundFooter />
       <OrderDrawer />
       <PackingFinale />
+      <a
+        href="https://ardautancak.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="site-signature"
+        aria-label="Made By Arda Utancak — Portfolyo"
+      >
+        <span className="signature-dot" aria-hidden="true" />
+        <span>Made By Arda Utancak</span>
+      </a>
     </div>
   );
 }
