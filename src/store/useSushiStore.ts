@@ -77,7 +77,7 @@ export const useSushiStore = create<SushiStoreState>((set, get) => ({
   orderNumber: 'KUMO-2048',
   lastAddedTick: 0,
   webglSupported: true,
-  customerName: 'Arda Kaya',
+  customerName: 'Arda Utancak',
   customerNote: 'Ekstra zencefil ve çubuk lütfen.',
 
   setPreloaderDone: (done) => set({ preloaderDone: done }),
