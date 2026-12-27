@@ -643,6 +643,7 @@ export function BentoPacking3D({
 }) {
   const rootRef = useRef<THREE.Group>(null);
   const lidRef = useRef<THREE.Group>(null);
+  const itemsRef = useRef<THREE.Group>(null);
   const wrapRef = useRef<THREE.Mesh>(null);
   const sealRef = useRef<THREE.Mesh>(null);
 
@@ -658,10 +659,13 @@ export function BentoPacking3D({
         targetRotX,
         Math.min(1, delta * 5.2)
       );
+      if (itemsRef.current) {
+        itemsRef.current.visible = lidRef.current.rotation.x < -0.04;
+      }
     }
     if (wrapRef.current) {
       const showWrap = stage === 'sealing' || stage === 'done';
-      const goalY = showWrap ? 0.56 : -1.2;
+      const goalY = showWrap ? 0.46 : -1.2;
       wrapRef.current.position.y = THREE.MathUtils.lerp(
         wrapRef.current.position.y,
         goalY,
@@ -685,31 +689,52 @@ export function BentoPacking3D({
 
   return (
     <group ref={rootRef} position={[0, -0.35, 0]}>
-      {/* Black lacquered exterior base */}
-      <RoundedBox args={[3.1, 0.72, 2.15]} radius={0.08} smoothness={3} position={[0, 0.36, 0]} castShadow receiveShadow>
+      {/* Hollow lacquered exterior base: bottom floor + 4 side walls */}
+      <RoundedBox args={[3.1, 0.22, 2.15]} radius={0.05} smoothness={3} position={[0, 0.11, 0]} castShadow receiveShadow>
         <meshPhysicalMaterial color="#181616" roughness={0.18} clearcoat={0.95} clearcoatRoughness={0.08} />
       </RoundedBox>
-      {/* Vermilion lacquered inner tray */}
-      <mesh position={[0, 0.69, 0]} receiveShadow>
-        <boxGeometry args={[2.86, 0.1, 1.92]} />
+      {/* Front & back walls */}
+      <mesh position={[0, 0.44, 1.01]} castShadow receiveShadow>
+        <boxGeometry args={[3.1, 0.6, 0.13]} />
+        <meshPhysicalMaterial color="#181616" roughness={0.18} clearcoat={0.95} clearcoatRoughness={0.08} />
+      </mesh>
+      <mesh position={[0, 0.44, -1.01]} castShadow receiveShadow>
+        <boxGeometry args={[3.1, 0.6, 0.13]} />
+        <meshPhysicalMaterial color="#181616" roughness={0.18} clearcoat={0.95} clearcoatRoughness={0.08} />
+      </mesh>
+      {/* Left & right walls */}
+      <mesh position={[-1.485, 0.44, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.13, 0.6, 1.9]} />
+        <meshPhysicalMaterial color="#181616" roughness={0.18} clearcoat={0.95} clearcoatRoughness={0.08} />
+      </mesh>
+      <mesh position={[1.485, 0.44, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.13, 0.6, 1.9]} />
+        <meshPhysicalMaterial color="#181616" roughness={0.18} clearcoat={0.95} clearcoatRoughness={0.08} />
+      </mesh>
+
+      {/* Recessed vermilion lacquered inner tray */}
+      <mesh position={[0, 0.23, 0]} receiveShadow>
+        <boxGeometry args={[2.84, 0.05, 1.89]} />
         <meshPhysicalMaterial color="#B52B1E" roughness={0.22} clearcoat={0.85} />
       </mesh>
-      {/* Inner divider */}
-      <mesh position={[0, 0.78, 0]}>
-        <boxGeometry args={[0.08, 0.22, 1.9]} />
+      {/* Recessed inner divider */}
+      <mesh position={[0, 0.46, 0]}>
+        <boxGeometry args={[0.08, 0.42, 1.88]} />
         <meshPhysicalMaterial color="#181616" roughness={0.2} clearcoat={0.85} />
       </mesh>
 
-      {/* Packed sushi items */}
-      <group position={[-0.75, 0.74, -0.4]}>
-        <NigiriPiece kind="salmon" scale={0.76} />
-        <NigiriPiece kind="tuna" position={[0, 0, 0.8]} scale={0.76} />
-      </group>
-      <group position={[0.5, 0.74, -0.4]}>
-        <MakiRoll scale={0.72} topAvocado withTobiko />
-        {shownCount >= 3 && <MakiRoll position={[0.62, 0, 0]} scale={0.72} topAvocado withTobiko />}
-        {shownCount >= 4 && <MakiRoll position={[0, 0, 0.8]} scale={0.72} topAvocado withTobiko />}
-        {shownCount >= 5 && <MakiRoll position={[0.62, 0, 0.8]} scale={0.72} topAvocado={false} withTobiko />}
+      {/* Packed sushi items resting deep inside the recessed tray (below y=0.74 rim) */}
+      <group ref={itemsRef}>
+        <group position={[-0.75, 0.26, -0.4]}>
+          <NigiriPiece kind="salmon" scale={0.74} />
+          <NigiriPiece kind="tuna" position={[0, 0, 0.8]} scale={0.74} />
+        </group>
+        <group position={[0.48, 0.26, -0.4]}>
+          <MakiRoll scale={0.68} topAvocado withTobiko />
+          {shownCount >= 3 && <MakiRoll position={[0.62, 0, 0]} scale={0.68} topAvocado withTobiko />}
+          {shownCount >= 4 && <MakiRoll position={[0, 0, 0.8]} scale={0.68} topAvocado withTobiko />}
+          {shownCount >= 5 && <MakiRoll position={[0.62, 0, 0.8]} scale={0.68} topAvocado={false} withTobiko />}
+        </group>
       </group>
 
       {/* Hinged lid */}
@@ -723,9 +748,9 @@ export function BentoPacking3D({
         </mesh>
       </group>
 
-      {/* Kraft paper obi wrap */}
+      {/* Kraft paper obi wrap (wraps cleanly around base + closed lid) */}
       <mesh ref={wrapRef} position={[0, -1.2, 0]} castShadow>
-        <boxGeometry args={[0.92, 0.78, 2.28]} />
+        <boxGeometry args={[0.92, 0.96, 2.28]} />
         <meshStandardMaterial color="#D9BC8C" roughness={0.9} />
       </mesh>
 
